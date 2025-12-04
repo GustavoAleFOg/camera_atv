@@ -1,20 +1,47 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
 
-export default function App() {
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { RootStackParamList } from './navegacao/types'; 
+
+
+import Cadastro from './telas/cadastro'; 
+import Perfil from './telas/Perfil';
+
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+const App: React.FC = () => {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    
+    <NavigationContainer>
+     
+      <Stack.Navigator initialRouteName="Cadastro">
+        
+      
+        <Stack.Screen 
+          name="Cadastro" 
+          component={Cadastro} 
+          options={{ 
+            title: 'Dados de perfil', 
+            headerStyle: { backgroundColor: '#3498db' },
+            headerTintColor: '#fff',
+          }} 
+        />
+        
+        
+        <Stack.Screen 
+          name="Perfil" 
+          component={Perfil} 
+          options={{ 
+            title: 'Detalhes do Usuário',
+            headerStyle: { backgroundColor: '#27ae60' },
+            headerTintColor: '#fff',
+          }} 
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
-}
+};
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default App;
